@@ -9,6 +9,7 @@
 - 测试日期：2026-12-07
 - 测试环境：Windows；Python 3.15.0；本地 Qoder 技能包目录
 - 测试包：`outputs/qoder/business-fin-tax-0.2.0.zip`
+- 当前包校验：60 个文件，158078 字节，SHA256 `adb8c6ae77d1656b49ef60427c7751d3fe0351a61ca6be69157c4e3f5242700c`。
 
 ## 2. 包结构与安全检查
 
