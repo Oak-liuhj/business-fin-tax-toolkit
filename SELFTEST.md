@@ -27,8 +27,8 @@
 - 自动编表限CAS、单体、CNY、损益未结转、末级科目及已分类银行流水；正式报送、合并、IFRS、内部划转、外币和复杂重分类需专项底稿。
 - Excel原生应用打开/重算不等同artifact-tool引擎验证；未运行原生Excel时不能宣称原生验收通过。
 - 旧科目余额表示例不平，被保留为异常用例；其他计算器样例互相独立。
-- 为保持既有SkillHub导入兼容，隐藏的CI配置留在本地，不纳入仓库；远端CI未运行。
-- DSH顶层元数据保留。标准Codex quick_validate对共享包会拒绝扩展字段，使用适配副本核验标准字段；不伪称共享包直接通过标准校验。
+- 仓库不包含隐藏发布配置；远端CI未运行。
+- Qoder 技能包使用根目录 `SKILL.md` 与 `references/`、`scripts/`、`assets/` 相对路径；发布包结构由 `scripts/build_qoder_skill_package.py` 检查。
 
 ## 0.1.0历史记录
 
@@ -39,7 +39,11 @@
 - Windows + Python 3.15.0：40项unittest全部通过。
 - Windows + Python 3.12.14（发现的运行时）：相同40项全部通过。
 - XLSX读回：正确读取科目余额表14条；多页未指定sheet时拒绝；公式保留，缓存值资产213000、净利润21000、经营现金30000与独立计算一致。
-- Codex官方quick_validate：共享DSH元数据按预期被标准校验器拒绝；将扩展字段移入metadata的临时适配副本9/9通过。共享SKILL.md保持DSH字段，不冒充原包直接通过。
+- Qoder 包检查：根 `SKILL.md` 仅保留 `name` 与 `description` 前置元数据；无嵌套 `SKILL.md`、隐藏文件或凭据。
 - 公式底稿：9项独立比较通过；银行收入增加1000时经营现金净额增加1000且现金勾稽变为失败；只填复核人而未填证据时仍待复核；恢复后导出。五页均已渲染检查。
 - 最终工作流：`outputs/release-0.2.0/`；运行编号 `3bcd030ebc081fbb1924`；状态ready_for_review，最终复核仍pending。资产213000、负债42000、权益171000、净利润21000、经营现金30000。
 - Linux、Python 3.11/3.13及原生Excel未实测；CI配置留在本地，未提交或远端运行。
+
+## Qoder 发布包验证（2026-12-07）
+
+详见 [marketplace/qoder/SELF_TEST_0.2.0.md](marketplace/qoder/SELF_TEST_0.2.0.md)。本地整体 Skill ZIP 已由打包脚本生成，解压后资源引用和 40 项核心测试均通过；尚未登录 Qoder 发布中心提交审核。

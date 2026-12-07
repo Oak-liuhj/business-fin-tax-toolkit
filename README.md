@@ -17,7 +17,7 @@
 | `/财务报表编制` | statement-prep | 受限范围内的CAS单体报表草稿与九项实际比较 |
 | `/月结检查清单` | month-end-close | 数据导入、试算、报表、勾稽、分析与待复核状态 |
 
-上述别名为自然语言触发词，不是DSH原生斜杠命令。能力成熟度及适用范围见 [工作流说明](references/workflow-contract.md)。
+上述别名为自然语言触发词，Qoder 会按技能说明处理带斜杠或不带斜杠的表达。能力成熟度及适用范围见 [工作流说明](references/workflow-contract.md)。
 
 ## 快速运行
 
@@ -81,11 +81,11 @@ node scripts/export_workbook.mjs outputs/my-month-close outputs/my-month-close.x
 
 可用 FIN_TAX_NODE_MODULES 指定模块目录。工作簿包含五页、可重算公式、来源行、独立检查及最终复核输入。导出器会验证输入变动确实影响现金流、缺少证据时复核状态不完成，并渲染各页。Python流程不依赖Excel导出器。
 
-## 安装到 Agent
+## Qoder 技能包
 
-将整个目录复制到宿主支持的skills目录，保留相对路径。DSH可使用 `~/.dsh/skills/business-fin-tax/`；各宿主安装位置和技能发现方式不同。
+Qoder 发布包要求 ZIP 根目录直接包含 `SKILL.md`，并保留 `references/`、`scripts/`、`assets/` 的相对路径。本仓库通过 `scripts/build_qoder_skill_package.py` 生成整体技能包；发布中心请选择“技能”类型，不要选择“插件”类型。
 
-本包保留既有DSH frontmatter扩展字段（slug/displayName/version/summary）。Codex标准技能校验器不接受这些顶层字段；若发布至仅接受Codex字段的宿主，应将扩展字段移至metadata或制作适配副本，不修改共享包的宿主约定。
+包内 `SKILL.md` 使用 Qoder 技能要求的 `name` 与 `description` 前置元数据，不包含其他宿主的发布字段。
 
 ## 验证
 
@@ -93,7 +93,7 @@ node scripts/export_workbook.mjs outputs/my-month-close outputs/my-month-close.x
 python -B -m unittest discover -s tests -v
 ```
 
-测试覆盖已发现的边界缺陷、原脚本JSON/Markdown、政策拒绝放行、导入和模板、月结正向流程、错误企业/缺复核阻断、产物摘要及重复计算。当前实测环境和结果见 [SELFTEST.md](SELFTEST.md)。为保持既有SkillHub导入兼容，仓库不包含隐藏配置文件；可在目标环境运行上述命令，Windows/Linux及Python版本的实际覆盖以SELFTEST记录为准。
+测试覆盖已发现的边界缺陷、原脚本JSON/Markdown、政策拒绝放行、导入和模板、月结正向流程、错误企业/缺复核阻断、产物摘要及重复计算。当前实测环境和结果见 [SELFTEST.md](SELFTEST.md)。Qoder 市场自测材料见 `marketplace/qoder/`。
 
 知识页中的税率、门槛及申报形式仍须按所属期完成原文核验。IFRS、合并、优惠资格认定、正式报送包和ERP写入仍需专项处理，不将知识指引表述为已自动实现。
 

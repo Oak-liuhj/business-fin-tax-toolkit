@@ -1,11 +1,6 @@
 ---
-slug: dsh-business-fin-tax
-displayName: 企业财税专家
-version: 0.2.0
-summary: 企业财务与税务管理专家包，覆盖财务分析、记账凭证、预算分析、增值税管理、汇算清缴、内部审计、财务报表编制、月结关账八大场景，适配会计、财务经理、税务经理、审计经理四类角色。
-license: Apache-2.0
-name: dsh-business-fin-tax
-description: 企业财务与税务管理专家。八类任务：财务分析（杜邦/偿债/运营/盈利/现金流/Z-Score/EVA）、做凭证（银行流水与单据转 CAS 记账凭证）、预算分析（量价结构差异分解、弹性预算、标准成本差异）、增值税管理（税负测算、进销项匹配、出口退税、加计抵减、申报底稿）、汇算清缴（纳税调整、扣除限额校验）、内部审计（审计程序、工作底稿、数据分析审计、SOX/IFRS）、财务报表编制（按 CAS 编三表、勾稽验证、合并、附注）、月结检查清单（10 步关账、进度追踪、制造业成本核算）。触发词：财务分析、财务诊断、做凭证、记账凭证、预算分析、差异分析、增值税、税负、汇算清缴、纳税调整、内部审计、审计底稿、财务报表、三表、月结、关账。
+name: business-fin-tax
+description: 企业财税专家技能，覆盖财务分析、记账凭证、预算差异、增值税管理、企业所得税汇算清缴、内部审计、财务报表编制和月结关账；基于可追溯输入、显式口径与复核状态输出计算结果和工作底稿。
 ---
 
 # 企业财税专家包
@@ -33,16 +28,16 @@ description: 企业财务与税务管理专家。八类任务：财务分析（�
 
 | 用户输入 | 加载 | 一句话职责 |
 |---|---|---|
-| `/财务分析`、财务分析、财务诊断、看看这几张表 | `skills/fin-analysis/SKILL.md` | 报表全面体检 |
-| `/做凭证`、做凭证、记账、这笔怎么记 | `skills/bookkeeping-voucher/SKILL.md` | 流水/单据 → CAS 分录 |
-| `/预算分析`、预算分析、预算差异 | `skills/budget-variance/SKILL.md` | 预算 vs 实际归因 |
-| `/增值税管理`、增值税、税负测算 | `skills/vat-management/SKILL.md` | 进销项与申报底稿 |
-| `/汇算清缴`、汇算清缴、纳税调整 | `skills/cit-settlement/SKILL.md` | 企业所得税年度申报 |
-| `/内部审计`、内部审计、审计程序 | `skills/internal-audit/SKILL.md` | 程序设计与底稿 |
-| `/财务报表编制`、报表编制、编三表 | `skills/statement-prep/SKILL.md` | 科目余额表 → 三表 |
-| `/月结检查清单`、月结、关账 | `skills/month-end-close/SKILL.md` | 10 步关账与追踪 |
+| `/财务分析`、财务分析、财务诊断、看看这几张表 | `references/skill-guides/fin-analysis.md` | 报表全面体检 |
+| `/做凭证`、做凭证、记账、这笔怎么记 | `references/skill-guides/bookkeeping-voucher.md` | 流水/单据 → CAS 分录 |
+| `/预算分析`、预算分析、预算差异 | `references/skill-guides/budget-variance.md` | 预算 vs 实际归因 |
+| `/增值税管理`、增值税、税负测算 | `references/skill-guides/vat-management.md` | 进销项与申报底稿 |
+| `/汇算清缴`、汇算清缴、纳税调整 | `references/skill-guides/cit-settlement.md` | 企业所得税年度申报 |
+| `/内部审计`、内部审计、审计程序 | `references/skill-guides/internal-audit.md` | 程序设计与底稿 |
+| `/财务报表编制`、报表编制、编三表 | `references/skill-guides/statement-prep.md` | 科目余额表 → 三表 |
+| `/月结检查清单`、月结、关账 | `references/skill-guides/month-end-close.md` | 10 步关账与追踪 |
 
-**注意**：这些是自然语言触发别名，不是 DSH 原生斜杠命令。用户打了斜杠也照常按上表处理。
+**注意**：这些是自然语言触发别名。用户使用带斜杠或不带斜杠的表达，都按上表处理。
 
 另外一份不挂在命令表上的**知识底座**：`references/entry-templates.md`（标准分录模板库与编制规范），由「做凭证」引用；用户直接问"某类业务的标准分录是什么"时也可以单独查它。
 
@@ -65,7 +60,7 @@ description: 企业财务与税务管理专家。八类任务：财务分析（�
 ```
 SKILL.md                     本文件：角色、路由、通用流程
 references/                  知识底座（准则口径、模板库、限额、审计程序）
-skills/                      八个任务的执行手册
+references/skill-guides/       八个任务的执行手册
 scripts/                     计算与校验脚本（Python，仅标准库）
 assets/samples/              虚构样例数据，可直接跑通
 assets/templates/            输出模板
