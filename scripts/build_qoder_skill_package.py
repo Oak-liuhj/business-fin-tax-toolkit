@@ -37,6 +37,8 @@ def files_for_package() -> dict[str, bytes]:
             if not path.is_file() or path.name in EXCLUDED:
                 continue
             rel = path.relative_to(ROOT).as_posix()
+            if "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
+                continue
             if any(part.startswith(".") for part in PurePosixPath(rel).parts):
                 raise ValueError(f"hidden path is not publishable: {rel}")
             files[rel] = path.read_bytes()
@@ -69,6 +71,14 @@ def validate(files: dict[str, bytes], version: str) -> None:
             raise ValueError(f"credential-like file is not publishable: {name}")
         if name.endswith("SKILL.md") and name != "SKILL.md":
             raise ValueError(f"nested SKILL.md is not allowed in single-skill package: {name}")
+        if "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
+            raise ValueError(f"generated Python cache is not publishable: {name}")
+        if path.suffix == ".md" and name != "LICENSE.md":
+            # Check every shipped instruction, including supporting references.
+            # Executable imports keep their real dependency identifiers.
+            if re.search(r"Codex|ChatGPT|OpenAI|@oai/|\bDSH\b|\bSkillHub\b",
+                         files[name].decode("utf-8"), re.IGNORECASE):
+                raise ValueError(f"skill documentation contains external host wording: {name}")
     references = re.findall(r"(?:references|scripts|assets)/[A-Za-z0-9_./\-\u4e00-\u9fff]+", text)
     for reference in references:
         reference = reference.rstrip("/`.,;:）")

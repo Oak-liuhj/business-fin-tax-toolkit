@@ -5,23 +5,23 @@
 - 名称：企业财税专家
 - 类型：技能（Skill）
 - 版本：0.2.0
-- 构建命令：`python -B scripts/build_qoder_skill_package.py`
-- 测试日期：2026-12-07
+- 构建命令：`python -B scripts/build_qoder_skill_package.py -o outputs/qoder/business-fin-tax-0.2.0-qoder-revised-20261208.zip`
+- 测试日期：2026-12-08
 - 测试环境：Windows；Python 3.15.0；本地 Qoder 技能包目录
-- 测试包：`outputs/qoder/business-fin-tax-0.2.0.zip`
-- 当前包校验：60 个文件，158078 字节，SHA256 `adb8c6ae77d1656b49ef60427c7751d3fe0351a61ca6be69157c4e3f5242700c`。
+- 测试包：`outputs/qoder/business-fin-tax-0.2.0-qoder-revised-20261208.zip`
+- 当前包校验：55 个文件，120626 字节，SHA256 `0350c9f174a3a2c68fd8573e05e7c24c3f50436043c7de96f1eb93e78ebcf006`。
 
 ## 2. 包结构与安全检查
 
 - 结果：通过。
 - 检查项：ZIP 根目录存在 `SKILL.md`；`SKILL.md` 含 `name` 与 `description` 前置元数据；相对路径均落在 `references/`、`scripts/`、`assets/` 或许可/依赖说明文件内；无外层重复目录、隐藏文件、`.env`、凭据、生成输出和嵌套 `SKILL.md`。
-- 验证命令：`python -B scripts/build_qoder_skill_package.py`。
+- 验证命令：`python -B scripts/build_qoder_skill_package.py -o outputs/qoder/business-fin-tax-0.2.0-qoder-revised-20261208.zip`。
 
 ## 3. 核心回归测试
 
 - 操作：在仓库根目录执行 `python -B -m unittest discover -s tests -v`。
 - 预期：核心计算、导入、勾稽、税费、政策门槛和月结工作流测试全部通过。
-- 实际：40 项测试通过。
+- 实际：仓库内 40 项测试通过；将开发测试文件复制到新包解压目录后，同样 40 项通过。测试文件不包含在上传 ZIP 中。
 
 ## 4. 技能资源读取与脚本执行
 
@@ -39,10 +39,16 @@
 
 ## 6. 未测试与限制
 
-- 未在 Qoder 发布中心完成本次 ZIP 的登录后安装、市场审核或上线验收；本报告不声称已经提交或发布。
+- 根据发布者反馈，上一包因环境说明包含站外平台名称被驳回；本次已改为通用 Node.js 环境说明，并扫描全部随包 Markdown 文档。本次修订包尚未重新提交审核，也未完成端内安装验收。
 - 未使用原生 Excel 重算；XLSX 和工作簿导出依赖用户环境中的可选组件。
 - 不包含在线 MCP、OAuth、API Key 或外部服务，发布时无需填写 MCP 审核测试账号。
 
 ## 7. 结论
 
 本地包结构、资源引用和核心脚本自测通过，可提交 Qoder 技能审核；发布者资料、图标/案例图和审核后的端内安装仍需在发布中心完成。
+
+## 8. 本次审核修订
+
+- 将工作流说明中的环境注释改为通用 Node.js 环境说明；README 中同步调整。工作簿导出仍要求预先安装脚本实际引用的可选依赖。
+- 打包校验覆盖全部随包 Markdown 文档，并排除 Python 缓存文件；原驳回包保留，上传时请选择本报告中的修订包。
+- 已验证含站外平台名称的参考文档及 Python 缓存条目会被打包校验拒绝；税费 review 示例仍返回 exit 2，不放行未核验政策。

@@ -73,7 +73,7 @@ python -B scripts/data_ingest.py -i assets/samples/科目余额表_sample.csv --
 
 ## Excel 底稿
 
-具备 `@oai/artifact-tool` 的 Node 环境可执行：
+使用已安装工作簿导出依赖的 Node.js 环境执行（依赖模块见 `scripts/export_workbook.mjs`）：
 
 ```powershell
 node scripts/export_workbook.mjs outputs/my-month-close outputs/my-month-close.xlsx

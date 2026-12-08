@@ -1,11 +1,11 @@
 # Qoder 技能发布清单
 
-状态：本地 ZIP 已准备；尚未登录 Qoder 发布中心或提交审核。
+状态：上一包据发布者反馈被驳回；2026-12-08 已修订环境说明并完成本地验证，修订包待重新上传审核。
 
 ## 上传对象
 
 - 类型：技能（Skill），不要选择“插件（Plugin）”。
-- ZIP：运行 `python -B scripts/build_qoder_skill_package.py` 生成 `outputs/qoder/business-fin-tax-0.2.0.zip`。
+- ZIP：运行 `python -B scripts/build_qoder_skill_package.py -o outputs/qoder/business-fin-tax-0.2.0-qoder-revised-20261208.zip` 生成修订包。
 - ZIP 根目录：直接包含 `SKILL.md`；同时包含 `references/`、`scripts/`、`assets/`。
 - 包内不包含隐藏文件、凭据、`.env`、生成输出或嵌套 `SKILL.md`。
 - 包体积应小于 Qoder 发布中心限制（当前官方文档为 20 MB）。

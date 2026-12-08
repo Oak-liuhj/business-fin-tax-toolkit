@@ -37,11 +37,11 @@ python -B scripts/close_workflow.py -i assets/samples/month_close/workflow.json 
 ## 可选 Excel 交付
 
 ```powershell
-# 使用具备 @oai/artifact-tool 的 Node 环境；Codex 可通过运行时依赖发现工具取得路径。
+# 使用已安装工作簿导出依赖的 Node.js 环境。
 node scripts/export_workbook.mjs outputs/my-month-close outputs/my-month-close.xlsx
 ```
 
-若模块不在默认搜索路径，FIN_TAX_NODE_MODULES 指向其 node_modules 目录。该依赖仅用于可选导出，Python 核心不依赖 Node。
+运行前确认已安装 `scripts/export_workbook.mjs` 所引用的工作簿导出模块。若模块不在默认搜索路径，FIN_TAX_NODE_MODULES 指向其 node_modules 目录。该依赖仅用于可选导出，Python 核心不依赖 Node.js。
 
 工作簿含月结结果、报表计算、科目余额表、银行流水、参数与复核五页。核心金额和指标以公式连接，来源行和复核输入可见。导出器会核对运行文件摘要，执行现金流输入变动重算、复核缺证检查及九项 Excel 检查，并渲染各页。
 
